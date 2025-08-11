@@ -18,11 +18,17 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        hero:
+          "bg-gradient-to-r from-[hsl(var(--gradient-primary-start))] to-[hsl(var(--gradient-primary-end))] text-primary-foreground shadow-md hover:from-[hsl(var(--gradient-primary-start)/0.9)] hover:to-[hsl(var(--gradient-primary-end)/0.9)]",
+        playful:
+          "bg-accent text-accent-foreground border border-border hover:bg-accent/90",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
         lg: "h-11 rounded-md px-8",
+        xl: "h-12 rounded-lg px-10 text-base",
+        pill: "h-11 rounded-full px-8",
         icon: "h-10 w-10",
       },
     },
