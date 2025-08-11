@@ -7,8 +7,8 @@ All colors MUST be HSL. */
 
 @layer base {
   :root {
-    /* Playful, high-contrast palette for kids */
-    --background: 210 100% 98%; /* soft sky */
+    /* PBS Kids–inspired, bright and playful palette */
+    --background: 84 95% 96%; /* soft lime */
     --foreground: 230 24% 12%;  /* deep navy */
 
     --card: 0 0% 100%;
@@ -17,16 +17,17 @@ All colors MUST be HSL. */
     --popover: 0 0% 100%;
     --popover-foreground: 230 24% 12%;
 
-    --primary: 200 90% 45%; /* teal-blue */
+    /* Primary = pink CTA, Secondary = bold blue band */
+    --primary: 330 85% 55%; /* vibrant pink */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 330 100% 96%; /* soft pink */
-    --secondary-foreground: 330 60% 25%;
+    --secondary: 200 90% 42%; /* bold aqua-blue */
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 210 40% 96.1%;
+    --muted: 84 45% 92%;
     --muted-foreground: 215.4 16.3% 36.9%;
 
-    --accent: 45 95% 50%; /* sunshine */
+    --accent: 84 90% 55%; /* lime */
     --accent-foreground: 230 24% 12%;
 
     --destructive: 0 84.2% 60.2%;
@@ -34,7 +35,7 @@ All colors MUST be HSL. */
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 20%;
+    --ring: 330 85% 55%;
 
     --radius: 0.75rem;
 
@@ -49,8 +50,8 @@ All colors MUST be HSL. */
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Gradients */
-    --gradient-primary-start: 200 90% 52%;
-    --gradient-primary-end: 280 85% 60%;
+    --gradient-primary-start: 330 85% 60%; /* pink */
+    --gradient-primary-end: 45 95% 55%;  /* sunshine */
   }
 
   .dark {
@@ -63,16 +64,16 @@ All colors MUST be HSL. */
     --popover: 230 24% 10%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 200 90% 55%;
+    --primary: 330 85% 60%;
     --primary-foreground: 230 24% 8%;
 
-    --secondary: 330 50% 20%;
+    --secondary: 200 90% 50%;
     --secondary-foreground: 210 40% 98%;
 
     --muted: 230 15% 18%;
     --muted-foreground: 215 20.2% 70.1%;
 
-    --accent: 45 95% 55%;
+    --accent: 84 90% 60%;
     --accent-foreground: 230 24% 10%;
 
     --destructive: 0 62.8% 40.6%;
@@ -80,7 +81,7 @@ All colors MUST be HSL. */
 
     --border: 230 16% 22%;
     --input: 230 16% 22%;
-    --ring: 210 90% 60%;
+    --ring: 330 85% 60%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;

@@ -42,26 +42,28 @@ const Index = () => {
       />
       <main className="relative min-h-screen overflow-hidden bg-background">
         <BackgroundEmojiField />
-        <header className="container pt-12 pb-6 text-center animate-fade-in">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            CBT Tools for Kids
-          </h1>
-          <p className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore your thoughts, feelings, and behaviors. Learn helpful skills to feel calmer and more confident.
-          </p>
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2">
-            <div className="w-full sm:w-[460px]">
-              <Input
-                placeholder="Type a problem... e.g., I’m scared about school"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && onGo()}
-                aria-label="Describe your problem"
-              />
+        <header className="container pt-10 pb-8 animate-fade-in">
+          <div className="rounded-lg bg-secondary text-secondary-foreground px-6 py-10 shadow">
+            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center">
+              CBT Tools for Kids
+            </h1>
+            <p className="mt-3 text-lg text-secondary-foreground/90 max-w-2xl mx-auto text-center">
+              Explore your thoughts, feelings, and behaviors. Learn helpful skills to feel calmer and more confident.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2">
+              <div className="w-full sm:w-[460px]">
+                <Input
+                  placeholder="Type a problem... e.g., I’m scared about school"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && onGo()}
+                  aria-label="Describe your problem"
+                />
+              </div>
+              <Button variant="hero" size="xl" onClick={onGo} aria-label="Start tool">
+                Start ➜
+              </Button>
             </div>
-            <Button variant="hero" size="xl" onClick={onGo} aria-label="Start tool">
-              Start ➜
-            </Button>
           </div>
         </header>
 
