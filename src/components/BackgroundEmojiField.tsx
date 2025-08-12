@@ -34,10 +34,12 @@ export default function BackgroundEmojiField() {
         {items.map((item, i) => (
           <span
             key={item.id}
-            className="absolute text-4xl md:text-5xl opacity-30"
+            className="absolute text-4xl md:text-5xl opacity-30 animate-float"
             style={{
               left: `${(i * 83) % 100}%`,
               top: `${(i * 47) % 100}%`,
+              animationDelay: `${i * 0.3}s`,
+              animationDuration: `${4 + (i % 3)}s`,
             }}
           >
             {item.emoji}

@@ -4,7 +4,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import CBTTool from "./pages/CBTTool";
+import Thoughts from "./pages/Thoughts";
+import Game from "./pages/Game";
+import Feelings from "./pages/Feelings";
+import Behaviors from "./pages/Behaviors";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -15,12 +18,14 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/tool" element={<CBTTool />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/thoughts" element={<Thoughts />} />
+            <Route path="/game" element={<Game />} />
+            <Route path="/feelings" element={<Feelings />} />
+            <Route path="/behaviors" element={<Behaviors />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
