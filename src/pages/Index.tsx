@@ -56,7 +56,7 @@ const Index = () => {
                   placeholder="Type a problem... e.g., I’m scared about school"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && onGo()}
+                  onKeyUp={(e) => e.key === 'Enter' && onGo()}
                   aria-label="Describe your problem"
                 />
               </div>

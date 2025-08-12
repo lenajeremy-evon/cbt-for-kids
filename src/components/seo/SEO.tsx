@@ -4,7 +4,7 @@ interface SEOProps {
   title: string;
   description?: string;
   canonicalPath?: string;
-  jsonLd?: Record<string, any>;
+  jsonLd?: Record<string, unknown>;
 }
 
 const SEO = ({ title, description, canonicalPath, jsonLd }: SEOProps) => {
