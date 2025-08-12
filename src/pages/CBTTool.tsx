@@ -68,8 +68,8 @@ export default function CBTTool() {
             <p className="text-muted-foreground mt-2">Thoughts → Feelings → Behaviors</p>
           </header>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="animate-fade-in">
+          <div className="grid gap-6 md:grid-cols-2 stagger-fade-in">
+            <Card className="animate-bounce-in transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
               <CardHeader>
                 <CardTitle className="text-lg">🧠 1. Thoughts</CardTitle>
               </CardHeader>
@@ -77,9 +77,10 @@ export default function CBTTool() {
                 <label className="text-sm font-medium" htmlFor="thought">What did you think when that happened?</label>
                 <Input
                   id="thought"
-                  placeholder="e.g., I’m scared about school tomorrow"
+                  placeholder="e.g., I'm scared about school tomorrow"
                   value={thought}
                   onChange={(e) => setThought(e.target.value)}
+                  className="transition-all duration-200 focus:scale-105"
                 />
                 <p className="text-sm text-muted-foreground">
                   Thoughts are the stories our brain tells us — sometimes helpful, sometimes not.
@@ -93,18 +94,18 @@ export default function CBTTool() {
                   <h3 className="font-semibold mb-2">Try a reframe:</h3>
                   <ul className="list-disc pl-6 space-y-1">
                     {ideas.map((idea, i) => (
-                      <li key={i} className="text-sm">{idea}</li>
+                      <li key={i} className="text-sm animate-fade-in" style={{ animationDelay: `${i * 0.2}s` }}>{idea}</li>
                     ))}
                   </ul>
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button variant="secondary" onClick={() => setStep(1)} aria-label="Go to Thoughts">Thoughts</Button>
+                  <Button variant="secondary" onClick={() => setStep(1)} aria-label="Go to Thoughts" className="hover:animate-wiggle">Thoughts</Button>
                   <Button variant="hero" onClick={() => setStep(2)} aria-label="Go to Feelings">Next: Feelings</Button>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className={`animate-fade-in ${step >= 2 ? '' : 'opacity-60'}`}>
+            <Card className={`animate-bounce-in transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${step >= 2 ? '' : 'opacity-60'}`}>
               <CardHeader>
                 <CardTitle className="text-lg">😊 2. Feelings</CardTitle>
               </CardHeader>
@@ -116,13 +117,13 @@ export default function CBTTool() {
                   <CopingStrategies feeling={feeling} />
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button variant="secondary" onClick={() => setStep(1)} aria-label="Back to Thoughts">Back</Button>
+                  <Button variant="secondary" onClick={() => setStep(1)} aria-label="Back to Thoughts" className="hover:animate-wiggle">Back</Button>
                   <Button variant="hero" onClick={() => setStep(3)} aria-label="Go to Behaviors">Next: Behaviors</Button>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className={`md:col-span-2 animate-fade-in ${step >= 3 ? '' : 'opacity-60'}`}>
+            <Card className={`md:col-span-2 animate-bounce-in transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${step >= 3 ? '' : 'opacity-60'}`}>
               <CardHeader>
                 <CardTitle className="text-lg">🏃 3. Behaviors</CardTitle>
               </CardHeader>
@@ -130,7 +131,7 @@ export default function CBTTool() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium" htmlFor="behavior">What did you do (or want to do)?</label>
-                    <Textarea id="behavior" placeholder="e.g., I yelled at my brother" value={behavior} onChange={(e) => setBehavior(e.target.value)} />
+                    <Textarea id="behavior" placeholder="e.g., I yelled at my brother" value={behavior} onChange={(e) => setBehavior(e.target.value)} className="transition-all duration-200 focus:scale-105" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium" htmlFor="plan">New plan for next time</label>
@@ -139,8 +140,8 @@ export default function CBTTool() {
                 </div>
                 <ReflectionCard question="How do you think your new plan might change how you feel?" />
                 <div className="flex justify-end gap-2">
-                  <Button variant="secondary" onClick={() => setStep(2)} aria-label="Back to Feelings">Back</Button>
-                  <Button variant="hero" onClick={() => setStep(3)} aria-label="Finish">Finish</Button>
+                  <Button variant="secondary" onClick={() => setStep(2)} aria-label="Back to Feelings" className="hover:animate-wiggle">Back</Button>
+                  <Button variant="hero" onClick={() => setStep(3)} aria-label="Finish" className="hover:animate-tada">Finish</Button>
                 </div>
               </CardContent>
             </Card>

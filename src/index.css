@@ -106,4 +106,29 @@ All colors MUST be HSL. */
 
 @layer utilities {
   .hover-scale { @apply transition-transform duration-200 hover:scale-105; }
+  
+  /* Fun interactive animations */
+  .interactive-bounce {
+    @apply transition-transform duration-200 hover:scale-110 active:scale-95;
+  }
+  
+  .playful-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:rotate-1;
+  }
+  
+  .gentle-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .stagger-fade-in > * {
+    opacity: 0;
+    animation: fade-in 0.6s ease-out forwards;
+  }
+  
+  .stagger-fade-in > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-fade-in > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-fade-in > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-fade-in > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-fade-in > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-fade-in > *:nth-child(6) { animation-delay: 0.6s; }
 }

@@ -69,8 +69,15 @@ const Index = () => {
 
         <section className="container pb-12">
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {CATEGORIES.map((c) => (
-              <Card key={c.value} className="hover-scale animate-fade-in">
+            {CATEGORIES.map((c, index) => (
+              <Card 
+                key={c.value} 
+                className="transition-all duration-300 hover:scale-105 hover:shadow-lg hover:-translate-y-1 animate-bounce-in cursor-pointer"
+                style={{ 
+                  animationDelay: `${index * 100}ms`,
+                  animationFillMode: 'both'
+                }}
+              >
                 <CardContent className="p-4 flex items-center justify-between">
                   <div>
                     <h2 className="font-semibold">{c.label}</h2>
@@ -81,6 +88,7 @@ const Index = () => {
                     size="pill"
                     onClick={() => navigate(`/tool?category=${encodeURIComponent(c.label)}`)}
                     aria-label={`Explore ${c.label}`}
+                    className="hover:animate-wiggle"
                   >
                     Try
                   </Button>

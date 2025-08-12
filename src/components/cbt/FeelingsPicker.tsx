@@ -12,7 +12,7 @@ const FEELINGS = [
 export default function FeelingsPicker({ selected, onSelect }: { selected?: string; onSelect: (f: string) => void }) {
   return (
     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-      {FEELINGS.map((f) => (
+      {FEELINGS.map((f, index) => (
         <Button
           key={f.key}
           variant={selected === f.key ? "hero" : "secondary"}
@@ -20,6 +20,13 @@ export default function FeelingsPicker({ selected, onSelect }: { selected?: stri
           onClick={() => onSelect(f.key)}
           aria-pressed={selected === f.key}
           aria-label={`Feeling ${f.label}`}
+          className={`animate-bounce-in hover:animate-pulse-soft ${
+            selected === f.key ? 'animate-tada' : ''
+          }`}
+          style={{ 
+            animationDelay: `${index * 75}ms`,
+            animationFillMode: 'both'
+          }}
         >
           <span className="text-lg mr-1" aria-hidden>
             {f.emoji}
