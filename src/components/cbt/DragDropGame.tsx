@@ -8,7 +8,7 @@ const STARTING = [
   { id: 4, text: "I messed up — I’m a failure" },
 ];
 
-export default function DragDropGame() {
+export default function DragDropGame({ onComplete }: { onComplete?: () => void }) {
   const [unplaced, setUnplaced] = useState(STARTING);
   const [helpful, setHelpful] = useState<typeof STARTING>([]);
   const [unhelpful, setUnhelpful] = useState<typeof STARTING>([]);
@@ -26,6 +26,12 @@ export default function DragDropGame() {
     setUnplaced((prev) => prev.filter((c) => c.id !== id));
     setHelpful((prev) => (target === "helpful" ? [...prev, card] : prev.filter((c) => c.id !== id)));
     setUnhelpful((prev) => (target === "unhelpful" ? [...prev, card] : prev.filter((c) => c.id !== id)));
+    
+    // Check if game is completed and trigger callback
+    const remainingCards = unplaced.filter((c) => c.id !== id);
+    if (remainingCards.length === 0 && onComplete) {
+      setTimeout(onComplete, 500); // Small delay for visual feedback
+    }
   };
 
   const allowDrop = (e: React.DragEvent<HTMLDivElement>) => e.preventDefault();

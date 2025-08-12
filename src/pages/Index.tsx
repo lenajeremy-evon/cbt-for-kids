@@ -20,7 +20,7 @@ const Index = () => {
 
   const onGo = () => {
     const query = q.trim();
-    if (query) navigate(`/tool?q=${encodeURIComponent(query)}`);
+    if (query) navigate(`/thoughts?problem=${encodeURIComponent(query)}`);
   };
 
   const faqJsonLd = {
@@ -86,7 +86,7 @@ const Index = () => {
                   <Button
                     variant="playful"
                     size="pill"
-                    onClick={() => navigate(`/tool?category=${encodeURIComponent(c.label)}`)}
+                    onClick={() => navigate(`/thoughts?problem=${encodeURIComponent(c.label)}`)}
                     aria-label={`Explore ${c.label}`}
                     className="hover:animate-wiggle"
                   >
