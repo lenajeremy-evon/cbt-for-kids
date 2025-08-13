@@ -58,6 +58,7 @@ const Index = () => {
                   onChange={(e) => setQ(e.target.value)}
                   onKeyUp={(e) => e.key === 'Enter' && onGo()}
                   aria-label="Describe your problem"
+                  className="text-black"
                 />
               </div>
               <Button variant="hero" size="xl" onClick={onGo} aria-label="Start tool">
