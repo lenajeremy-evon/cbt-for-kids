@@ -7,35 +7,35 @@ All colors MUST be HSL. */
 
 @layer base {
   :root {
-    /* PBS Kids–inspired, bright and playful palette */
-    --background: 84 95% 96%; /* soft lime */
-    --foreground: 230 24% 12%;  /* deep navy */
+    /* Super bright and playful kid-friendly palette */
+    --background: 45 100% 85%; /* bright sunshine yellow */
+    --foreground: 230 30% 15%;  /* deep navy */
 
     --card: 0 0% 100%;
-    --card-foreground: 230 24% 12%;
+    --card-foreground: 230 30% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 230 24% 12%;
+    --popover-foreground: 230 30% 15%;
 
-    /* Primary = pink CTA, Secondary = bold blue band */
-    --primary: 330 85% 55%; /* vibrant pink */
+    /* Primary = hot pink CTA, Secondary = electric blue band */
+    --primary: 320 100% 65%; /* hot pink */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 90% 42%; /* bold aqua-blue */
+    --secondary: 210 100% 55%; /* electric blue */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 84 45% 92%;
+    --muted: 45 80% 90%;
     --muted-foreground: 215.4 16.3% 36.9%;
 
-    --accent: 84 90% 55%; /* lime */
-    --accent-foreground: 230 24% 12%;
+    --accent: 120 100% 60%; /* bright green */
+    --accent-foreground: 230 30% 15%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 100% 65%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 330 85% 55%;
+    --ring: 320 100% 65%;
 
     --radius: 0.75rem;
 
@@ -49,9 +49,18 @@ All colors MUST be HSL. */
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    /* Gradients */
-    --gradient-primary-start: 330 85% 60%; /* pink */
-    --gradient-primary-end: 45 95% 55%;  /* sunshine */
+    /* Gradients - super bright and fun */
+    --gradient-primary-start: 320 100% 70%; /* hot pink */
+    --gradient-primary-end: 45 100% 65%;  /* bright sunshine */
+    --gradient-secondary-start: 210 100% 60%; /* electric blue */
+    --gradient-secondary-end: 280 100% 70%;  /* purple */
+    --gradient-rainbow: linear-gradient(45deg, 
+      hsl(0 100% 70%), 
+      hsl(30 100% 70%), 
+      hsl(60 100% 70%), 
+      hsl(120 100% 70%), 
+      hsl(240 100% 70%), 
+      hsl(300 100% 70%));
   }
 
   .dark {
@@ -100,14 +109,14 @@ All colors MUST be HSL. */
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-nunito;
   }
 }
 
 @layer utilities {
   .hover-scale { @apply transition-transform duration-200 hover:scale-105; }
   
-  /* Fun interactive animations */
+  /* Fun interactive animations - make it super playful! */
   .interactive-bounce {
     @apply transition-transform duration-200 hover:scale-110 active:scale-95;
   }
@@ -118,6 +127,38 @@ All colors MUST be HSL. */
   
   .gentle-float {
     animation: float 4s ease-in-out infinite;
+  }
+  
+  .rainbow-text {
+    background: linear-gradient(45deg, 
+      hsl(0 100% 70%), 
+      hsl(60 100% 70%), 
+      hsl(120 100% 70%), 
+      hsl(240 100% 70%), 
+      hsl(300 100% 70%));
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-shift 3s ease-in-out infinite;
+  }
+  
+  .sparkle-bg {
+    background: radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, hsl(var(--accent) / 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 25%, hsl(var(--secondary) / 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 25% 75%, hsl(var(--primary) / 0.1) 0%, transparent 50%);
+    animation: sparkle-pulse 4s ease-in-out infinite;
+  }
+  
+  @keyframes rainbow-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  @keyframes sparkle-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
   }
   
   .stagger-fade-in > * {

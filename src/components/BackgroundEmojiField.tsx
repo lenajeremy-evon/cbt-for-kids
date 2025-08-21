@@ -1,10 +1,10 @@
 import { useMemo, useRef, useEffect } from "react";
 
-const EMOJIS = ["😊", "🌈", "⭐", "🦋", "🎈", "🧠", "💫", "🍀", "🐣", "🎨", "📚", "⚽"];
+const EMOJIS = ["😊", "🌈", "⭐", "🦋", "🎈", "🧠", "💫", "🍀", "🐣", "🎨", "📚", "⚽", "🎭", "🎪", "🎯", "🎊", "🏆", "💎", "🌟", "🎁"];
 
 export default function BackgroundEmojiField() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const items = useMemo(() => Array.from({ length: 12 }, (_, i) => ({ id: i, emoji: EMOJIS[i % EMOJIS.length] })), []);
+  const items = useMemo(() => Array.from({ length: 20 }, (_, i) => ({ id: i, emoji: EMOJIS[i % EMOJIS.length] })), []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,12 +34,13 @@ export default function BackgroundEmojiField() {
         {items.map((item, i) => (
           <span
             key={item.id}
-            className="absolute text-4xl md:text-5xl opacity-30 animate-float"
+            className="absolute text-4xl md:text-5xl opacity-40 animate-float hover:animate-bounce hover:opacity-60 transition-all duration-300 cursor-pointer select-none"
             style={{
               left: `${(i * 83) % 100}%`,
               top: `${(i * 47) % 100}%`,
               animationDelay: `${i * 0.3}s`,
               animationDuration: `${4 + (i % 3)}s`,
+              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
             }}
           >
             {item.emoji}
