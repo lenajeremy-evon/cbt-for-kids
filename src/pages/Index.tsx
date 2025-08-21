@@ -42,7 +42,7 @@ const Index = () => {
         canonicalPath="/"
         jsonLd={faqJsonLd}
       />
-      <main className="relative min-h-screen overflow-hidden bg-background">
+      <main className="relative min-h-screen overflow-hidden bg-pink-500">
         <BackgroundEmojiField />
         <header className="container pt-10 pb-8 animate-fade-in">
           <div className="rounded-3xl bg-gradient-to-r from-primary via-accent to-secondary text-white px-8 py-12 shadow-2xl relative overflow-hidden border-4 border-white/20">
@@ -121,7 +121,7 @@ const Index = () => {
 
         <section className="container pb-12">
           <div className="text-center mb-6">
-            <h2 className="text-3xl font-fredoka font-black text-primary mb-2">
+            <h2 className="text-3xl font-fredoka font-black text-white mb-2">
               🎮 Fun Games Zone! 🎯
             </h2>
             <p className="text-lg text-secondary font-nunito font-bold">
