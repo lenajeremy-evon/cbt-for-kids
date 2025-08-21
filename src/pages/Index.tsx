@@ -117,6 +117,39 @@ const Index = () => {
             ))}
           </div>
         </section>
+
+        <section className="container pb-12">
+          <div className="text-center mb-6">
+            <h2 className="text-3xl font-fredoka font-black text-primary mb-2">
+              🎮 Fun Games Zone! 🎯
+            </h2>
+            <p className="text-lg text-secondary font-nunito font-bold">
+              Play games and learn helpful thinking skills! 🧠✨
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <Card className="transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:-translate-y-2 cursor-pointer bg-gradient-to-br from-white via-secondary/10 to-accent/10 border-4 border-secondary/30 hover:border-accent shadow-xl max-w-md">
+              <CardContent className="p-6 text-center">
+                <div className="text-6xl mb-4 animate-bounce">🎮</div>
+                <h3 className="font-black font-fredoka text-2xl text-primary mb-2">
+                  Thought Sorter Game
+                </h3>
+                <p className="text-lg text-secondary font-nunito font-bold mb-4">
+                  Sort helpful vs unhelpful thoughts! 🌟
+                </p>
+                <Button
+                  variant="playful"
+                  size="lg"
+                  onClick={() => navigate("/games")}
+                  aria-label="Play thought sorting game"
+                  className="hover:animate-wiggle bg-gradient-to-r from-secondary to-accent hover:from-accent hover:to-primary font-fredoka font-black text-lg shadow-lg hover:shadow-xl border-2 border-white w-full"
+                >
+                  🎯 PLAY NOW! 🎈
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </main>
     </>
   );
