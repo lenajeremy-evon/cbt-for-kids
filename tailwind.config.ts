@@ -17,7 +17,11 @@ export default {
 				'2xl': '1400px'
 			}
 		},
-		extend: {
+      extend: {
+        fontFamily: {
+          'fredoka': ['Fredoka', 'sans-serif'],
+          'nunito': ['Nunito', 'sans-serif'],
+        },
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',

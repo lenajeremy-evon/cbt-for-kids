@@ -1,3 +1,5 @@
+import heroIllustration from "@/assets/hero-illustration.png";
+import brainCharacter from "@/assets/brain-character.png";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SEO from "@/components/seo/SEO";
@@ -43,13 +45,31 @@ const Index = () => {
       <main className="relative min-h-screen overflow-hidden bg-background">
         <BackgroundEmojiField />
         <header className="container pt-10 pb-8 animate-fade-in">
-          <div className="rounded-lg bg-secondary text-secondary-foreground px-6 py-10 shadow">
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center">
-              CBT Tools for Kids
-            </h1>
-            <p className="mt-3 text-lg text-secondary-foreground/90 max-w-2xl mx-auto text-center">
-              Explore your thoughts, feelings, and behaviors. Learn helpful skills to feel calmer and more confident.
-            </p>
+          <div className="rounded-3xl bg-gradient-to-r from-primary via-accent to-secondary text-white px-8 py-12 shadow-2xl relative overflow-hidden border-4 border-white/20">
+            {/* Hero illustration */}
+            <div className="absolute top-0 right-0 w-64 h-32 opacity-30">
+              <img 
+                src={heroIllustration} 
+                alt="Fun colorful characters" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            
+            <div className="relative z-10 flex items-center gap-6">
+              <img 
+                src={brainCharacter} 
+                alt="Happy brain character" 
+                className="w-24 h-24 animate-bounce drop-shadow-lg"
+              />
+              <div className="flex-1">
+                <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-center font-fredoka drop-shadow-lg">
+                  CBT Tools for Kids! 🌈✨
+                </h1>
+                <p className="mt-4 text-xl text-white/95 max-w-2xl mx-auto text-center font-nunito font-bold drop-shadow-sm">
+                  Explore your thoughts, feelings, and behaviors! Learn super helpful skills to feel calmer and more confident! 🚀💪
+                </p>
+              </div>
+            </div>
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2">
               <div className="w-full sm:w-[460px]">
                 <Input
@@ -61,8 +81,8 @@ const Index = () => {
                   className="text-black"
                 />
               </div>
-              <Button variant="hero" size="xl" onClick={onGo} aria-label="Start tool">
-                Start ➜
+              <Button variant="hero" size="xl" onClick={onGo} aria-label="Start tool" className="bg-white text-primary hover:bg-accent hover:text-white transform hover:scale-110 transition-all duration-300 font-fredoka font-black text-xl shadow-2xl hover:shadow-3xl animate-pulse border-4 border-primary/30 hover:border-white">
+                🚀 START ADVENTURE! ➜
               </Button>
             </div>
           </div>
@@ -73,25 +93,25 @@ const Index = () => {
             {CATEGORIES.map((c, index) => (
               <Card 
                 key={c.value} 
-                className="transition-all duration-300 hover:scale-105 hover:shadow-lg hover:-translate-y-1 animate-bounce-in cursor-pointer"
+                className="transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:-translate-y-2 animate-bounce-in cursor-pointer bg-gradient-to-br from-white via-accent/10 to-primary/10 border-4 border-primary/30 hover:border-accent shadow-xl"
                 style={{ 
                   animationDelay: `${index * 100}ms`,
                   animationFillMode: 'both'
                 }}
               >
-                <CardContent className="p-4 flex items-center justify-between">
+                <CardContent className="p-6 flex items-center justify-between">
                   <div>
-                    <h2 className="font-semibold">{c.label}</h2>
-                    <p className="text-sm text-muted-foreground">Tap to explore</p>
+                    <h2 className="font-black font-fredoka text-xl text-primary">{c.label}</h2>
+                    <p className="text-lg text-secondary font-nunito font-bold">Tap to explore! 🎯✨</p>
                   </div>
                   <Button
                     variant="playful"
                     size="pill"
                     onClick={() => navigate(`/thoughts?problem=${encodeURIComponent(c.label)}`)}
                     aria-label={`Explore ${c.label}`}
-                    className="hover:animate-wiggle"
+                    className="hover:animate-wiggle bg-gradient-to-r from-primary to-accent hover:from-accent hover:to-primary font-fredoka font-black text-lg shadow-lg hover:shadow-xl border-2 border-white"
                   >
-                    Try
+                    TRY IT! 🎈
                   </Button>
                 </CardContent>
               </Card>
