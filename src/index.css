@@ -7,9 +7,9 @@ All colors MUST be HSL. */
 
 @layer base {
   :root {
-    /* Super bright and playful kid-friendly palette */
-    --background: 45 100% 85%; /* bright sunshine yellow */
-    --foreground: 230 30% 15%;  /* deep navy */
+    /* Ultra bright PBS Kids-inspired palette */
+    --background: 180 100% 50%; /* bright turquoise like PBS Kids */
+    --foreground: 0 0% 100%;  /* white text for contrast */
 
     --card: 0 0% 100%;
     --card-foreground: 230 30% 15%;
@@ -17,25 +17,25 @@ All colors MUST be HSL. */
     --popover: 0 0% 100%;
     --popover-foreground: 230 30% 15%;
 
-    /* Primary = hot pink CTA, Secondary = electric blue band */
-    --primary: 320 100% 65%; /* hot pink */
+    /* Primary = hot magenta, Secondary = neon lime green */
+    --primary: 320 100% 50%; /* hot magenta */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 100% 55%; /* electric blue */
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 90 100% 45%; /* neon lime green */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 45 80% 90%;
+    --muted: 180 70% 85%;
     --muted-foreground: 215.4 16.3% 36.9%;
 
-    --accent: 120 100% 60%; /* bright green */
+    --accent: 60 100% 50%; /* bright yellow */
     --accent-foreground: 230 30% 15%;
 
-    --destructive: 0 100% 65%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 320 100% 65%;
+    --border: 180 50% 80%;
+    --input: 0 0% 100%;
+    --ring: 320 100% 50%;
 
     --radius: 0.75rem;
 
@@ -49,48 +49,53 @@ All colors MUST be HSL. */
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    /* Gradients - super bright and fun */
-    --gradient-primary-start: 320 100% 70%; /* hot pink */
-    --gradient-primary-end: 45 100% 65%;  /* bright sunshine */
-    --gradient-secondary-start: 210 100% 60%; /* electric blue */
-    --gradient-secondary-end: 280 100% 70%;  /* purple */
+    /* Ultra bright gradients like PBS Kids */
+    --gradient-primary-start: 320 100% 50%; /* hot magenta */
+    --gradient-primary-end: 60 100% 50%;  /* bright yellow */
+    --gradient-secondary-start: 90 100% 45%; /* neon lime */
+    --gradient-secondary-end: 180 100% 50%;  /* turquoise */
     --gradient-rainbow: linear-gradient(45deg, 
-      hsl(0 100% 70%), 
-      hsl(30 100% 70%), 
-      hsl(60 100% 70%), 
-      hsl(120 100% 70%), 
-      hsl(240 100% 70%), 
-      hsl(300 100% 70%));
+      hsl(320 100% 60%), 
+      hsl(60 100% 60%), 
+      hsl(90 100% 50%), 
+      hsl(180 100% 50%), 
+      hsl(240 100% 60%), 
+      hsl(300 100% 60%));
+    --gradient-pbs: linear-gradient(135deg, 
+      hsl(180 100% 50%), 
+      hsl(90 100% 45%), 
+      hsl(320 100% 50%));
   }
 
   .dark {
-    --background: 230 24% 8%;
-    --foreground: 210 40% 98%;
+    /* Dark mode with neon colors */
+    --background: 230 30% 8%;
+    --foreground: 60 100% 90%;
 
-    --card: 230 24% 10%;
-    --card-foreground: 210 40% 98%;
+    --card: 230 30% 12%;
+    --card-foreground: 60 100% 90%;
 
-    --popover: 230 24% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 230 30% 12%;
+    --popover-foreground: 60 100% 90%;
 
-    --primary: 330 85% 60%;
-    --primary-foreground: 230 24% 8%;
+    --primary: 320 100% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 90% 50%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 90 100% 50%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 230 15% 18%;
+    --muted: 230 20% 18%;
     --muted-foreground: 215 20.2% 70.1%;
 
-    --accent: 84 90% 60%;
-    --accent-foreground: 230 24% 10%;
+    --accent: 60 100% 60%;
+    --accent-foreground: 230 30% 10%;
 
-    --destructive: 0 62.8% 40.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 230 16% 22%;
-    --input: 230 16% 22%;
-    --ring: 330 85% 60%;
+    --border: 230 20% 25%;
+    --input: 230 20% 25%;
+    --ring: 320 100% 60%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
